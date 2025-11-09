@@ -1,0 +1,25 @@
+#--------------------------------------------------------#
+# Main Playbook / Tasks of the Vote Role
+#--------------------------------------------------------#
+---
+# The vote app is a Python/Flask frontend where users cast their votes 
+# It displays a simple web interface and stores votes temporarily in Redis
+
+# Pull the vote image from DockerHub
+- name: Pull vote image from DockerHub
+  community.docker.docker_image:
+    name: "{{ dockerhub_username }}/vote"
+    tag: latest
+    source: pull
+
+# Run the vote container
+- name: Run vote container
+  community.docker.docker_container:
+    name: vote                         # the container's name
+    image: "{{ dockerhub_username }}/vote:latest"
+    state: started                     # tells Ansible to start running the container
+    restart_policy: always             # automatically restarts on reboot or failure
+    ports:
+      - "5000:80"                      # host_port:container_port
+    env:                               # sets environment variables passed to the container
+      REDIS_HOST: "{{ redis_host }}"   # where to find Redis

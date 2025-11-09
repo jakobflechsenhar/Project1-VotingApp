@@ -1,0 +1,24 @@
+#--------------------------------------------------------#
+# Main Playbook / Tasks of the Redis Role
+#--------------------------------------------------------#
+---
+# Redis is an in-memory queue that temporarily holds votes before processing 
+# It acts as a buffer between the vote app and the worker
+# no environment variables needed here - Redis works out of the box
+
+# Pull the official Redis image from DockerHub
+- name: Pull Redis image
+  community.docker.docker_image:
+    name: redis
+    tag: alpine
+    source: pull
+
+# Run the Redis container
+- name: Run Redis container
+  community.docker.docker_container:
+    name: redis
+    image: redis:alpine
+    state: started
+    restart_policy: always
+    ports:
+      - "6379:6379"   # Redis default port

@@ -1,0 +1,7 @@
+#--------------------------------------------------------#
+# Docker Defaults
+#--------------------------------------------------------#
+
+# Defaults define role-specific variables with default values
+# That makes the role configurable
+# not needed here

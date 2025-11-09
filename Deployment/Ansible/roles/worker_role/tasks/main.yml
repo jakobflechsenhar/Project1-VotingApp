@@ -1,0 +1,31 @@
+#--------------------------------------------------------#
+# Main Playbook / Tasks of the Worker Role
+#--------------------------------------------------------#
+---
+# The worker is a .NET application that moves votes from Redis to PostgreSQL
+# It needs to know where BOTH Redis and PostgreSQL are located
+
+# Pull the worker image from DockerHub
+- name: Pull worker image
+  community.docker.docker_image:
+    name: "{{ dockerhub_username }}/worker"
+    tag: latest
+    source: pull
+
+# Run the worker container
+- name: Run worker container
+  community.docker.docker_container:
+    name: worker
+    image: "{{ dockerhub_username }}/worker:latest"
+    state: started
+    restart_policy: always
+    # No ports needed - worker doesn't expose any web interface
+    # It's a background service that just processes data
+    env:
+      # Worker needs to connect to Redis (on same instance, so localhost)
+      REDIS_HOST: "localhost"
+      # Worker needs to connect to PostgreSQL (on db instance)
+      POSTGRES_HOST: "{{ postgres_host }}"
+      # PostgreSQL credentials - worker needs these to write to database
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"

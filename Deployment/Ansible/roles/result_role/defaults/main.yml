@@ -1,0 +1,8 @@
+#--------------------------------------------------------#
+# Result Defaults
+#--------------------------------------------------------#
+---
+dockerhub_username: "jakobflechsenhar"
+
+# Postgres host — private IP of the db instance
+postgres_host: "{{ hostvars['db-server']['ansible_host'] }}"

@@ -1,0 +1,48 @@
+#--------------------------------------------------------#
+# Main Playbook / Tasks of the PostgreSQL Role
+#--------------------------------------------------------#
+---
+# PostgreSQL is our persistent database - stores the final vote counts
+
+# Pull the official PostgreSQL image from DockerHub
+- name: Pull PostgreSQL image
+  community.docker.docker_image:
+    name: postgres
+    tag: alpine  # Using alpine for smaller image size
+    source: pull
+
+# Run the PostgreSQL container
+- name: Run PostgreSQL container
+  community.docker.docker_container:
+    name: postgres
+    image: postgres:alpine
+    state: started
+    restart_policy: always
+    ports:
+      - "5432:5432"  # PostgreSQL default port
+    env:
+      # PostgreSQL requires a password to be set
+      POSTGRES_PASSWORD: "postgres"
+      # Optional: explicitly set the username (defaults to 'postgres' anyway)
+      POSTGRES_USER: "postgres"
+      # Optional: create a default database (defaults to same as user)
+      POSTGRES_DB: "postgres"
+    volumes:
+      # Mount a volume to persist database data
+      # Without this, all data is lost when container restarts!
+      - postgres_data:/var/lib/postgresql/data
+      # the standard location where PostgreSQL stores its data files inside the container
+
+# Create the Docker volume for persistent storage
+- name: Create PostgreSQL data volume
+  community.docker.docker_volume:
+    name: postgres_data
+    state: present
+
+- name: Ensure postgres data directory exists
+  file:
+    path: /var/lib/docker/volumes/postgres_data/_data
+    state: directory
+    owner: "999"  # postgres user ID in container
+    group: "999"
+  # PostgreSQL container runs as user 999, needs write permissions

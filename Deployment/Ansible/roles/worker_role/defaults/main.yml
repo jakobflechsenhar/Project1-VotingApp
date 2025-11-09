@@ -1,0 +1,9 @@
+#--------------------------------------------------------#
+# Worker Defaults
+#--------------------------------------------------------#
+---
+dockerhub_username: "jakobflechsenhar"
+
+# Postgres host — private IP of the db instance
+postgres_host: "{{ hostvars['db-server']['ansible_host'] }}"
+# Using hostvars to dynamically get the IP from inventory

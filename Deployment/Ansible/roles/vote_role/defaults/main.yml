@@ -1,0 +1,12 @@
+#--------------------------------------------------------#
+# Vote Defaults
+#--------------------------------------------------------#
+---
+dockerhub_username: "jakobflechsenhar"
+
+# Redis host – backend instance's private IP or hostname
+redis_host: "{{ hostvars['backend-server']['ansible_host'] }}"
+# For dynamic reference, you can use hostvars to grab it from inventory:
+# hostvars is a dictionary Ansible automatically builds, where each key is a host name from your inventory (e.g. frontend-server, backend-server, db-server).
+# Looks up the value of the ansible_host variable for the host called backend-server.
+# Dynamically sets REDIS_HOST=10.0.2.153 (your backend's private IP) in the container's environment.

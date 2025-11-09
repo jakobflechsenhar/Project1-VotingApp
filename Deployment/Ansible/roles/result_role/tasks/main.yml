@@ -1,0 +1,25 @@
+#--------------------------------------------------------#
+# Main Playbook / Tasks of the Result Role
+#--------------------------------------------------------#
+---
+# The result app is a Node.js frontend that displays voting results in real-time 
+# It reads processed vote data directly from the PostgreSQL database
+
+# Pull the result image from DockerHub
+- name: Pull result image
+  community.docker.docker_image:
+    name: "{{ dockerhub_username }}/result"
+    tag: latest
+    source: pull
+
+# Run the result container
+- name: Run result container
+  community.docker.docker_container:
+    name: result
+    image: "{{ dockerhub_username }}/result:latest"
+    state: started
+    restart_policy: always
+    ports:
+      - "4000:80"   # result service runs on port 80 (standard web port)
+    env:
+      POSTGRES_HOST: "{{ postgres_host }}"  # environment variable telling the result app where the database lives

@@ -1,0 +1,36 @@
+#--------------------------------------------------------#
+# Main Playbook
+#--------------------------------------------------------#
+---
+- name: Configure all instances (update package manager and install Docker)
+  hosts: all
+  become: yes
+  roles:
+    - docker_role
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+      when: ansible_os_family == "Debian"   # because we have ubuntu AMIs
+# equivalent to doing sudo apt-get update on each server
+# for Amazon Linux AMIs, we’d need the yum package manager instead of apt
+
+- name: Deploy Frontend Services
+  hosts: frontend
+  become: yes
+  roles:
+    - vote_role
+    - result_role
+
+- name: Deploy Backend Services
+  hosts: backend
+  become: yes
+  roles:
+    - redis_role
+    - worker_role
+
+- name: Deploy Database
+  hosts: db
+  become: yes
+  roles:
+    - postgres_role
