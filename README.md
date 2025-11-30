@@ -68,4 +68,5 @@ Run Terraform in terraform/Bootstrap/ to create the S3 bucket and DynamoDB table
 Run Terraform in terraform/Main_Infrastructure/ to create the VPC, networking layers, and EC2 instances.
 #### 3. Configure & Deploy
 Use Ansible to: install and configure Docker on target instances; pull the required Docker images from your forked repo; deploy and start all services automatically
+
 ----------------------------------------------------------
