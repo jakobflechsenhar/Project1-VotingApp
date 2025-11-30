@@ -4,7 +4,9 @@
 
 ----------------------------------------------------------
 ## Ironhack Project 1 – AWS Microservices Voting App (Terraform + Ansible + Docker)
+
 This project automates the deployment of a microservices-based (Docker) voting application on AWS, fully managed with Terraform (infrastructure) and Ansible (configuration + deployment).
+
 ----------------------------------------------------------
 
 ----------------------------------------------------------
@@ -35,8 +37,10 @@ All components are deployed within a custom AWS VPC using Terraform across priva
 
 ----------------------------------------------------------
 ## Networking & Security
+
 Public subnet allows inbound HTTP/HTTPS traffic through the internet gateway that is attached to the VPC, as well as SSH access for remote login/control.
 Private subnets restrict direct internet access to only the NAT gateway sitting in the public subnet, isolating backend and database layers from inbound access.
+
 ----------------------------------------------------------
 
 ----------------------------------------------------------
@@ -63,6 +67,5 @@ Run Terraform in terraform/Bootstrap/ to create the S3 bucket and DynamoDB table
 #### 2. Provision Infrastructure
 Run Terraform in terraform/Main_Infrastructure/ to create the VPC, networking layers, and EC2 instances.
 #### 3. Configure & Deploy
-Use Ansible to:
-Install and configure Docker on target instances; pull the required Docker images from your forked repo; deploy and start all services automatically
+Use Ansible to: install and configure Docker on target instances; pull the required Docker images from your forked repo; deploy and start all services automatically
 ----------------------------------------------------------
