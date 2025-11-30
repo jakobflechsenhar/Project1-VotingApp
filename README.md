@@ -2,11 +2,13 @@
 # Project 1 Overview
 #--------------------------------------------------------#
 
-# Ironhack Project 1 – AWS Microservices Voting App (Terraform + Ansible + Docker)
+----------------------------------------------------------
+## Ironhack Project 1 – AWS Microservices Voting App (Terraform + Ansible + Docker)
 This project automates the deployment of a microservices-based (Docker) voting application on AWS, fully managed with Terraform (infrastructure) and Ansible (configuration + deployment).
+----------------------------------------------------------
 
-
-# Application Overview
+----------------------------------------------------------
+## Application Overview
 A distributed “Cats vs Dogs” voting app composed of multiple Dockerized microservices. The voting happens on a web page, and the results are displayed on a separate web page.
 
 -----------------------------------------------------------------------------------------------------------
@@ -19,8 +21,8 @@ A distributed “Cats vs Dogs” voting app composed of multiple Dockerized micr
 | **PostgreSQL** | (Docker Image) | Persistent data storage              | Used by Worker + Result        |
 -----------------------------------------------------------------------------------------------------------
 
-
-# Infrastructure Overview
+----------------------------------------------------------
+## Infrastructure Overview
 All components are deployed within a custom AWS VPC using Terraform across private and public subnets and with only stricly necessary access permissions.
 
 ----------------------------------------------------------------------------------------------------------------
@@ -31,13 +33,15 @@ All components are deployed within a custom AWS VPC using Terraform across priva
 | **Instance C (Database)** | Private | PostgreSQL     | Accessible only from Instance A and B (outbound open) |
 ----------------------------------------------------------------------------------------------------------------
 
-
-# Networking & Security
+----------------------------------------------------------
+## Networking & Security
 Public subnet allows inbound HTTP/HTTPS traffic through the internet gateway that is attached to the VPC, as well as SSH access for remote login/control.
 Private subnets restrict direct internet access to only the NAT gateway sitting in the public subnet, isolating backend and database layers from inbound access.
+----------------------------------------------------------
 
-
-# Repository Structure
+----------------------------------------------------------
+## Repository Structure
+```
 ├── terraform/
 │   ├── Bootstrap/              # Creates S3 + DynamoDB for remote state + locking
 │   └── Main_Infrastructure/    # Defines all AWS resources in separate files (VPC, subnets, EC2s, SGs, etc.)
@@ -49,13 +53,16 @@ Private subnets restrict direct internet access to only the NAT gateway sitting 
         ├── inventory_file      # Defines target EC2 instances
         ├── playbook.yml        # Main playbook defining high-level deployment steps
         └── roles/              # Task-specific roles (e.g. install Docker, pull images, run containers)
+```
+----------------------------------------------------------
 
-
-# Deployment Flow
-1. Bootstrap Remote Backend
+----------------------------------------------------------
+## Deployment Flow
+#### 1. Bootstrap Remote Backend
 Run Terraform in terraform/Bootstrap/ to create the S3 bucket and DynamoDB table for remote state management.
-2. Provision Infrastructure
+#### 2. Provision Infrastructure
 Run Terraform in terraform/Main_Infrastructure/ to create the VPC, networking layers, and EC2 instances.
-3. Configure & Deploy
+#### 3. Configure & Deploy
 Use Ansible to:
 Install and configure Docker on target instances; pull the required Docker images from your forked repo; deploy and start all services automatically
+----------------------------------------------------------
