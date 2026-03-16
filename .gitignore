@@ -1,0 +1,43 @@
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Ansible secrets
+.vault_pass
+vault_pass.txt
+group_vars/all/vault.yml
+group_vars/*/vault.yml
+host_vars/*/vault.yml
+*.vault
+
+# Terraform state (contains sensitive infra data)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+crash.log
+
+# Environment files
+.env
+.env.*
+
+# Node / frontend
+node_modules/
+dist/
+build/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
