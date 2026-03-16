@@ -2,7 +2,7 @@
 # Vote Defaults
 #--------------------------------------------------------#
 ---
-dockerhub_username: "jakobflechsenhar"
+dockerhub_username: "username"
 
 # Redis host – backend instance's private IP or hostname
 redis_host: "{{ hostvars['backend-server']['ansible_host'] }}"

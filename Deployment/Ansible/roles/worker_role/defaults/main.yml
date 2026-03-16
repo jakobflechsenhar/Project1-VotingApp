@@ -2,7 +2,7 @@
 # Worker Defaults
 #--------------------------------------------------------#
 ---
-dockerhub_username: "jakobflechsenhar"
+dockerhub_username: "username"
 
 # Postgres host — private IP of the db instance
 postgres_host: "{{ hostvars['db-server']['ansible_host'] }}"
