@@ -22,7 +22,7 @@
       - "5432:5432"  # PostgreSQL default port
     env:
       # PostgreSQL requires a password to be set
-      POSTGRES_PASSWORD: "postgres"
+      POSTGRES_PASSWORD: "password"
       # Optional: explicitly set the username (defaults to 'postgres' anyway)
       POSTGRES_USER: "postgres"
       # Optional: create a default database (defaults to same as user)
