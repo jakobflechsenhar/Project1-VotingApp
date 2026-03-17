@@ -4,13 +4,13 @@
 
 [frontend]
 # The Bastion - in a public subnet, directly accessible via SSH
-frontend-server ansible_host=50.18.142.59 ansible_user=ubuntu ansible_ssh_private_key_file=/Users/username/Downloads/JakobKeyCali.pem
+frontend-server ansible_host=50.18.142.59 ansible_user=ubuntu ansible_ssh_private_key_file=/Users/my_user/Downloads/key.pem
 # ansible_host: public IP of the frontend EC2 instance
 # ansible_user: SSH user name for the target host (could also be Amazon Linux AMI)
 # ansible_ssh_private_key_file: key to authenticate to this instance
 
 [backend]
-backend-server ansible_host=10.0.2.153 ansible_ssh_common_args='-o ProxyCommand="ssh -W %h:%p -i /Users/username/Downloads/JakobKeyCali.pem ubuntu@50.18.142.59"'
+backend-server ansible_host=10.0.2.153 ansible_ssh_common_args='-o ProxyCommand="ssh -W %h:%p -i /Users/my_user/Downloads/key.pem ubuntu@50.18.142.59"'
 # ansible_host: private IP of the target host (the backend EC2 instance)
 # ProxyCommand uses the bastion’s public IP to SSH jump to the private instances (-o flag for options)
 # there is also a ProxyJump command, but that didn't work for me here
@@ -19,12 +19,12 @@ backend-server ansible_host=10.0.2.153 ansible_ssh_common_args='-o ProxyCommand=
 # ProxyCommand: connects to bastion using the specified key
 # ssh -W %h:%p: tells SSH to open a direct TCP connection from the bastion to the target host 
 # %h = target host, %p = target port (usually 22)
-# -i ~/JakobKeyCali.pem: SSH key used to authenticate to the bastion
+# -i ~/key.pem: SSH key used to authenticate to the bastion
 # ubuntu@52.53.204.233: connect as ubuntu to the bastion host’s public IP
 
 [db]
-db-server ansible_host=10.0.2.98 ansible_ssh_common_args='-o ProxyCommand="ssh -W %h:%p -i /Users/username/Downloads/JakobKeyCali.pem ubuntu@50.18.142.59"'
+db-server ansible_host=10.0.2.98 ansible_ssh_common_args='-o ProxyCommand="ssh -W %h:%p -i /Users/my_user/Downloads/key.pem ubuntu@50.18.142.59"'
 
 [all:vars]
 ansible_user=ubuntu
-ansible_ssh_private_key_file=/Users/username/Downloads/JakobKeyCali.pem
+ansible_ssh_private_key_file=/Users/my_user/Downloads/key.pem
